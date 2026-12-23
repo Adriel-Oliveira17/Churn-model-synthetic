@@ -28,7 +28,7 @@ As variáveis incluem perfil do cliente, região, canal de aquisição, tipo de 
 
 ```text
 .
-├── Tratamento_nulos_outliers..ipynb
+├── Tratamento_bronze_silver.ipynb
 ├── churn_model.ipynb
 ├── dados_churn_sintetico.csv
 └── dados_churn_tratado.csv
