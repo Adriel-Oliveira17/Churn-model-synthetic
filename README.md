@@ -28,16 +28,36 @@ As variáveis incluem perfil do cliente, região, canal de aquisição, tipo de 
 
 ```text
 .
-├── Tratamento_bronze_silver.ipynb
-├── churn_model.ipynb
-├── dados_churn_sintetico.csv
-└── dados_churn_tratado.csv
+├── notebooks/
+│   ├── 01_tratamento_bronze_silver.ipynb
+│   ├── 02_modelo_churn.ipynb
+│   ├── 03_camada_gold.ipynb
+│   └── 04_lista_clientes_risco.ipynb
+├── dados/
+│   ├── dados_churn_sintetico.csv
+│   └── silver_churn.csv
+├── gold/
+│   ├── kpis_gerais.csv
+│   ├── churn_plano.csv
+│   ├── churn_canal.csv
+│   ├── churn_regiao.csv
+│   ├── churn_tempo.csv
+│   ├── churn_mes_cadastro.csv
+│   └── lista_clientes_risco.csv
+└── dashboard/
+    ├── dashboard-01-visao-geral.png
+    ├── dashboard-02-regiao-tempo.png
+    └── dashboard-03-clientes-risco.png
 ```
 
-- `Tratamento_nulos_outliers..ipynb`: notebook de limpeza e padronização da base.
-- `churn_model.ipynb`: notebook de engenharia de variáveis, treinamento e avaliação do modelo.
-- `dados_churn_sintetico.csv`: base original, antes do tratamento.
-- `dados_churn_tratado.csv`: base gerada pelo notebook de tratamento e usada pelo modelo.
+- `notebooks/01_tratamento_bronze_silver.ipynb`: limpeza e padronização da base em PySpark (bronze para silver).
+- `notebooks/02_modelo_churn.ipynb`: engenharia de variáveis, treinamento e avaliação do modelo.
+- `notebooks/03_camada_gold.ipynb`: tabelas de indicadores da camada gold.
+- `notebooks/04_lista_clientes_risco.ipynb`: inferência nos clientes ativos e lista de risco.
+- `dados/dados_churn_sintetico.csv`: base original, antes do tratamento.
+- `dados/silver_churn.csv`: base tratada gerada pelo notebook de tratamento.
+- `gold/`: tabelas de indicadores e lista de clientes em risco consumidas pelo dashboard.
+- `dashboard/`: capturas das três páginas do dashboard no Power BI.
 
 ## Tratamento dos dados
 
@@ -59,7 +79,7 @@ Os principais tratamentos foram:
 - invalidação de idades abaixo de 18 ou acima de 100 anos, com atualização de `idade_ausente` e preenchimento pela mediana do grupo;
 - invalidação de minutos de uso negativos e nova estimativa usando minutos por login.
 
-Ao final, o notebook exporta `dados_churn_tratado.csv`.
+Ao final, o notebook exporta a base tratada da camada silver.
 
 ## Engenharia de variáveis
 
@@ -166,8 +186,8 @@ pip install pandas numpy scikit-learn jupyter
 
 Depois, execute os notebooks nesta ordem:
 
-1. `Tratamento_nulos_outliers..ipynb`, para gerar `dados_churn_tratado.csv`;
-2. `churn_model.ipynb`, para treinar o modelo e reproduzir a avaliação.
+1. `notebooks/01_tratamento_bronze_silver.ipynb`, para gerar a base tratada da silver;
+2. `notebooks/02_modelo_churn.ipynb`, para treinar o modelo e reproduzir a avaliação; depois `03_camada_gold.ipynb` e `04_lista_clientes_risco.ipynb`.
 
 Os arquivos CSV devem estar na mesma pasta dos notebooks.
 
